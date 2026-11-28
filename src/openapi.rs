@@ -17,6 +17,7 @@ use utoipa::OpenApi;
     ),
     paths(
         crate::handlers::health,
+        crate::status::operational_status,
         crate::admin::render_page,
         crate::handlers::list_changes,
         crate::handlers::create_change,
@@ -28,6 +29,7 @@ use utoipa::OpenApi;
         crate::handlers::apply_approval,
     ),
     components(schemas(
+        crate::status::OperationalStatus,
         crate::handlers::ChangeView,
         crate::handlers::CreateChangeBody,
         crate::handlers::AssessBody,
@@ -39,6 +41,7 @@ use utoipa::OpenApi;
     )),
     tags(
         (name = "health", description = "Liveness"),
+        (name = "status", description = "Operational lags"),
         (name = "changes", description = "Changes, assessment and approval"),
         (name = "release", description = "Releases and deployments"),
         (name = "internal", description = "Workflow callbacks"),
