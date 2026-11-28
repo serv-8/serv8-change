@@ -33,3 +33,5 @@ pub mod server;
 pub mod status;
 /// Storage: the SQL behind each handler.
 pub mod store;
+/// Form-time validation for change submission.
+pub mod validate;

@@ -38,12 +38,20 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
             }
         };
 
+    let cfg = sentin8::config::Sentin8Config::from_env();
+
     Ok(AppState {
         pool: core.pool.clone(),
         shell_config: core.config.clone(),
         workload_registry,
         policy: core.admin.policy.clone(),
         admin: core.admin.clone(),
+        cmdb_url: std::env::var("SERV8_CMDB_URL")
+            .unwrap_or_else(|_| format!("https://{}", cfg.platform_domain("serv8-cmdb"))),
+        http: reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(5))
+            .build()
+            .map_err(|e| anyhow::anyhow!("composition client: {e}"))?,
     })
 }
 
@@ -53,6 +61,10 @@ pub fn routes(router: axum::Router<AppState>) -> axum::Router<AppState> {
 
     router
         .route("/v1/health", get(handlers::health))
+        .route(
+            "/v1/validate/change",
+            post(crate::validate::validate_change),
+        )
         .route(
             "/v1/internal/status",
             get(crate::status::operational_status),

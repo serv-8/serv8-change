@@ -32,6 +32,10 @@ pub struct AppState {
     pub policy: Arc<sentin8::shield::PolicyEngine>,
     /// The shared policy admin surface.
     pub admin: sentin8::shield::admin::SharedAdminState,
+    /// Where Serv8:CMDB listens, for target-CI validation.
+    pub cmdb_url: String,
+    /// A short-timeout client for the composition checks.
+    pub http: reqwest::Client,
 }
 
 impl sentin8::shield::admin::HasPolicyAdmin for AppState {

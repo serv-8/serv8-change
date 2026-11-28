@@ -17,6 +17,7 @@ use utoipa::OpenApi;
     ),
     paths(
         crate::handlers::health,
+        crate::validate::validate_change,
         crate::status::operational_status,
         crate::admin::render_page,
         crate::handlers::list_changes,
@@ -29,6 +30,10 @@ use utoipa::OpenApi;
         crate::handlers::apply_approval,
     ),
     components(schemas(
+        crate::validate::ChangeCompositionBody,
+        crate::validate::ChangeProjection,
+        crate::validate::ChangeProblem,
+        crate::validate::WindowSpec,
         crate::status::OperationalStatus,
         crate::handlers::ChangeView,
         crate::handlers::CreateChangeBody,
