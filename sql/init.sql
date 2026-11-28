@@ -245,7 +245,13 @@ CREATE POLICY audit_journal_dml ON change.audit_journal
 GRANT USAGE ON SCHEMA change TO serv8_change_service;
 GRANT SELECT, INSERT, UPDATE, DELETE ON
     change.changes, change.releases, change.blast_radius, change.deployments,
-    change.health_checks, change.outbox, change.audit_journal
+    change.health_checks, change.outbox
     TO serv8_change_service;
 -- Append-only approvals carry no UPDATE or DELETE grant.
 GRANT SELECT, INSERT ON change.change_approvals TO serv8_change_service;
+
+-- The audit journal is append-only to the service and updatable only for
+-- the relay watermark. No DELETE: an audit trail that can be deleted is
+-- not an audit trail, and the pusher is what marks a row delivered.
+GRANT SELECT, INSERT, UPDATE (pushed, pushed_at) ON change.audit_journal
+    TO serv8_change_service;
