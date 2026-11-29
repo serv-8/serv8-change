@@ -103,7 +103,7 @@ pub async fn validate_change(
     let a =
         crate::auth::verify_cert_or_token(&state.workload_registry, &state.shell_config, &headers)
             .await?;
-    let _env_id = crate::auth::require_env(&a)?;
+    let _env_id = crate::auth::require_request_env(&headers, &a)?;
     crate::policy::require(
         &state.policy,
         &a,
