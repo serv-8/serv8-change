@@ -87,16 +87,87 @@ const POLICIES: &[PolicySetDecl] = &[PolicySetDecl {
     policies: r#"
 permit(
     principal,
-    action,
+    action == Action::"serv8:change:change:read",
     resource
 ) when {
     principal.env_id != ""
-    && principal.scopes.contains("serv8:change:admin")
+    && (principal.scopes.contains("serv8:change:change:read")
+        || principal.scopes.contains("serv8:change:admin"))
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:change:create",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:change:create")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:change:write",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:change:write")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:change:assess",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:change:assess")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:release:write",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:release:write")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:deployment:create",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:deployment:create")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:deployment:verify",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:deployment:verify")
+    || principal.scopes.contains("serv8:change:admin")
+};
+
+permit(
+    principal,
+    action == Action::"serv8:change:internal:execute",
+    resource
+) when {
+    principal.scopes.contains("serv8:change:internal:execute")
 };
 "#,
     schema: Some(
         r#"entity User { scopes: Set<String>, env_id: String };
-entity Resource;"#,
+entity Resource;
+action "serv8:change:change:assess" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:change:create" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:change:read" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:change:write" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:deployment:create" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:deployment:verify" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:internal:execute" appliesTo { principal: [User], resource: [Resource] };
+action "serv8:change:release:write" appliesTo { principal: [User], resource: [Resource] };"#,
     ),
     mode: "enforced",
     default_enabled: true,
