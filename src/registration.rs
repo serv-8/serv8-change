@@ -23,7 +23,7 @@ const ADMIN_PAGES: &[sentin8::registration::AdminUiPage] = &[sentin8::registrati
     route: "changes",
     label: "Changes",
     ui_endpoint: "/v1/admin/ui/changes",
-    data_endpoint: "/v1/health",
+    data_endpoint: "/v1/admin/changes",
     icon: "0xe86c",
 }];
 
